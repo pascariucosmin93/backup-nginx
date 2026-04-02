@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+source /etc/restic-demo-app.env
+
+BACKUP_PATHS=(
+  "{{ app_data_dir }}"
+  "/etc/nginx"
+  "/var/www/html"
+)
+
+if ! restic snapshots >/dev/null 2>&1; then
+  restic init
+fi
+
+restic backup "${BACKUP_PATHS[@]}"
+restic forget --keep-last 7 --prune

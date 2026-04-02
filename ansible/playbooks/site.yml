@@ -1,0 +1,7 @@
+- name: Configure all nodes
+  hosts: all
+  become: true
+  roles:
+    - base
+    - app
+    - backup

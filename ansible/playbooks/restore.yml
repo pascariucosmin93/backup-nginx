@@ -1,0 +1,28 @@
+- name: Restore latest backup to DR node
+  hosts: dr
+  become: true
+  tasks:
+    - name: Stop nginx before restore
+      ansible.builtin.service:
+        name: nginx
+        state: stopped
+
+    - name: Ensure restore target exists
+      ansible.builtin.file:
+        path: "{{ app_data_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Restore latest snapshot
+      ansible.builtin.command: >
+        restic restore latest
+        --target /
+      environment:
+        RESTIC_REPOSITORY: "{{ backup_repo }}"
+        RESTIC_PASSWORD: "{{ restic_password }}"
+      changed_when: true
+
+    - name: Start nginx after restore
+      ansible.builtin.service:
+        name: nginx
+        state: started

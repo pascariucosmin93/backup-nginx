@@ -1,0 +1,15 @@
+- name: Promote DR node
+  hosts: dr
+  become: true
+  tasks:
+    - name: Mark this node as active
+      ansible.builtin.copy:
+        dest: "{{ app_data_dir }}/status.txt"
+        content: "DR node promoted on {{ ansible_date_time.iso8601 }}\n"
+        mode: "0644"
+
+    - name: Ensure nginx is enabled and started
+      ansible.builtin.service:
+        name: nginx
+        enabled: true
+        state: started

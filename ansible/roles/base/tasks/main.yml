@@ -1,0 +1,16 @@
+- name: Install base packages
+  ansible.builtin.apt:
+    update_cache: true
+    name:
+      - nginx
+      - unzip
+      - curl
+      - python3-pip
+      - restic
+    state: present
+
+- name: Create application directory
+  ansible.builtin.file:
+    path: "{{ app_data_dir }}"
+    state: directory
+    mode: "0755"

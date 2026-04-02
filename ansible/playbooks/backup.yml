@@ -1,0 +1,7 @@
+- name: Trigger on-demand backup from primary
+  hosts: primary
+  become: true
+  tasks:
+    - name: Run backup script
+      ansible.builtin.command: /usr/local/bin/backup-demo-app.sh
+      changed_when: true

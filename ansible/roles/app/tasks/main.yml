@@ -1,0 +1,32 @@
+- name: Deploy demo app page
+  ansible.builtin.copy:
+    dest: /var/www/html/index.html
+    mode: "0644"
+    content: |
+      <!doctype html>
+      <html lang="en">
+      <head>
+        <meta charset="utf-8">
+        <title>Backup Nginx DR</title>
+      </head>
+      <body>
+        <h1>{{ inventory_hostname }}</h1>
+        <p>Application: {{ app_name }}</p>
+        <p>Data path: {{ app_data_dir }}</p>
+      </body>
+      </html>
+
+- name: Seed application data
+  ansible.builtin.copy:
+    dest: "{{ app_data_dir }}/data.txt"
+    mode: "0644"
+    content: |
+      Application={{ app_name }}
+      Host={{ inventory_hostname }}
+      Generated={{ ansible_date_time.iso8601 }}
+
+- name: Ensure nginx is enabled and running
+  ansible.builtin.service:
+    name: nginx
+    enabled: true
+    state: started

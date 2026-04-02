@@ -1,0 +1,22 @@
+- name: Write restic environment file
+  ansible.builtin.copy:
+    dest: /etc/restic-demo-app.env
+    mode: "0600"
+    content: |
+      RESTIC_REPOSITORY={{ backup_repo }}
+      RESTIC_PASSWORD={{ restic_password }}
+
+- name: Install backup script
+  ansible.builtin.template:
+    dest: /usr/local/bin/backup-demo-app.sh
+    mode: "0750"
+    src: backup-demo-app.sh.j2
+
+- name: Schedule backups only on primary nodes
+  ansible.builtin.cron:
+    name: "Demo app restic backup"
+    minute: "0"
+    hour: "*/6"
+    user: root
+    job: "/usr/local/bin/backup-demo-app.sh"
+  when: "'primary' in group_names"

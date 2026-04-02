@@ -1,0 +1,7 @@
+aws_region         = "eu-central-1"
+project_name       = "backup-nginx-dr"
+availability_zone  = "eu-central-1a"
+instance_type      = "t3.micro"
+key_name           = "your-keypair-name"
+allowed_ssh_cidr   = "YOUR_PUBLIC_IP/32"
+backup_bucket_name = "your-unique-backup-nginx-dr-bucket"

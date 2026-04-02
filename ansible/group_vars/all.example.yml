@@ -1,0 +1,8 @@
+app_name: demo-app
+app_data_dir: /opt/demo-app
+app_port: 80
+backup_repo: s3:https://s3.eu-central-1.amazonaws.com/your-unique-backup-nginx-dr-bucket
+restic_password: change-me
+restore_target_host: dr
+primary_host_group: primary
+dr_host_group: dr
